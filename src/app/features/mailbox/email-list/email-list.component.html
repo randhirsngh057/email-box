@@ -1,0 +1,34 @@
+<div class="mailbox">
+  <section class="mail-list">
+    <div class="list-top">
+      <input
+        placeholder="Search mail..."
+        [(ngModel)]="query"
+        (input)="loadList()"
+        aria-label="Search mail"
+      />
+    </div>
+    <div #cardsRef class="cards" tabindex="0" (keydown)="onKey($event)">
+      <ng-container *ngIf="emails$ | async as emails">
+        <lib-email-card
+          *ngFor="let e of emails; let i = index"
+          [email]="e"
+          [selected]="selectedEmail?.id === e.id"
+          (open)="open($event)"
+          (delete)="onDelete($event)">
+        </lib-email-card>
+      </ng-container>
+    </div>
+  </section>
+
+  <section class="mail-detail">
+    <app-email-detail
+      *ngIf="selectedEmail"
+      [email]="selectedEmail"
+      (deleted)="onDeletedFromDetail($event)"
+      (sent)="onSentFromDetail($event)">
+    </app-email-detail>
+
+    <div class="empty" *ngIf="!selectedEmail">Select an email to view</div>
+  </section>
+</div>

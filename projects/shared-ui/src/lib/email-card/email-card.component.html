@@ -1,0 +1,29 @@
+<article class="email-card" [class.selected]="selected" (click)="onOpen()">
+  <div class="avatar" [style.background]="email.avatarColor">
+    {{ email.fromName.charAt(0) }}
+  </div>
+
+  <div class="content">
+    <div class="head">
+      <div class="from">
+        {{ email.fromName }}
+        <svg *ngIf="email.hasAttachment" class="clip" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M21 15V7a5 5 0 0 0-10 0v10a3 3 0 0 0 6 0V8" stroke="#9aa3af" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="time">
+        {{ displayTime }}
+        <span class="unread-dot" *ngIf="email.unread"></span>
+      </div>
+    </div>
+
+    <div class="subject">{{ email.subject }}</div>
+    <div class="snippet">{{ email.body }}</div>
+
+    <div class="meta">
+      <span class="priority" *ngIf="email.priority === 'high'">★</span>
+    </div>
+  </div>
+  <button class="del" title="Delete" (click)="onDelete($event)">🗑️</button>
+</article>

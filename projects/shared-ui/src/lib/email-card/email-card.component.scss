@@ -1,0 +1,102 @@
+@import '../../../../../src/styles/variables';
+@import '../../../../../src/styles/_mixins';
+
+.email-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #fff;
+  border-top: 1px solid #f1f5f9;
+  cursor: pointer;
+
+  &:first-child { border-top: none; }
+
+  &:hover { background: #f9fbff; }
+
+  &.selected { background: #f7faff; }
+  &.selected::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 4px;
+    border-radius: 4px;
+    background: #2563eb;
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .content {
+    display: grid;
+    gap: 4px;
+
+    .head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+
+      .from {
+        font-weight: 800;
+        color: #0f172a;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+
+        .clip { opacity: .7; }
+      }
+
+      .time {
+        font-size: 12px;
+        color: #64748b;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+
+        .unread-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 999px;
+          background: #2563eb;
+        }
+      }
+    }
+
+    .subject { font-weight: 800; color: #0f172a; }
+
+    .snippet {
+      color: #6b7280;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-height: 4.5em;
+    }
+
+    .meta { margin-top: 4px; .priority { color: #f59e0b; } }
+  }
+
+  .del {
+    position: absolute;
+    right: 10px;
+    bottom: 12px;
+    background: transparent;
+    border: none;
+    opacity: 0;
+    transition: opacity .15s;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  &:hover .del { opacity: .8; }
+}

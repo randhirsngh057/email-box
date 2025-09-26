@@ -1,0 +1,103 @@
+<div class="detail-wrap" *ngIf="email">
+  <div class="detail-card">
+    <header class="head">
+      <div class="avatar" [style.background]="email.avatarColor || '#2563eb'">
+        {{ email.fromName.charAt(0) || '?' }}
+      </div>
+
+      <div class="meta">
+        <div class="from">
+          {{ email.fromName }}
+          <span class="role" *ngIf="email.fromTitle">{{ email.fromTitle }}</span>
+        </div>
+        <div class="address">{{ email.fromEmail }}</div>
+      </div>
+
+      <div class="time">
+        <div class="when">{{ friendlyDate }}</div>
+      </div>
+    </header>
+    <h2 class="subject">{{ email.subject }}</h2>
+
+    <article class="body" [innerText]="email.body"></article>
+    <section class="attachments" *ngIf="email.attachments?.length">
+      <button class="linky" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M21 15V7a5 5 0 0 0-10 0v10a3 3 0 0 0 6 0V8" stroke="#2563eb" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        {{ email.attachments?.length }} Attachments
+      </button>
+
+      <div class="thumb-grid">
+        <div class="thumb" *ngFor="let a of email.attachments">
+          <img *ngIf="isImage(a)" [src]="a.dataUrl || placeholder" [alt]="a.name" />
+          <div *ngIf="!isImage(a)" class="file-fallback">{{ fileExt(a.name) }}</div>
+        </div>
+      </div>
+
+      <div class="download-row">
+        <button class="btn light" type="button" (click)="downloadAll()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v12m0 0l4-4m-4 4l-4-4M4 21h16" stroke="#0f172a" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          Download
+        </button>
+        <div class="size">{{ prettyTotalSize }}</div>
+      </div>
+    </section>
+
+    <div class="top-actions">
+      <button class="btn ghost" type="button" (click)="startReply()">Reply</button>
+      <button class="btn danger" type="button" (click)="onDelete()">Delete</button>
+    </div>
+    <section class="composer" *ngIf="showReply" (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)" [class.drop-hover]="dropHover">
+
+      <div class="to-row">
+        <span class="to">To:</span>
+        <span class="to-value">{{ email.fromEmail }}</span>
+      </div>
+
+      <textarea [(ngModel)]="replyText" placeholder="Type Message..." (keydown.control.enter)="sendReply()"
+        (keydown.meta.enter)="sendReply()"></textarea>
+
+      <div class="compose-attachments" *ngIf="replyAttachments.length">
+        <div class="cap-head">
+          <span>{{ replyAttachments.length }} attached • {{ prettyReplySize }}</span>
+          <button class="cap-clear" type="button" (click)="clearReplyAttachments()">Clear all</button>
+        </div>
+
+        <div class="cap-grid">
+          <div class="cap-item" *ngFor="let ra of replyAttachments">
+            <img *ngIf="isImage(ra)" [src]="ra.dataUrl || placeholder" [alt]="ra.name" />
+            <div *ngIf="!isImage(ra)" class="cap-file">{{ fileExt(ra.name) }}</div>
+
+            <div class="cap-meta" [title]="ra.name">{{ ra.name }}</div>
+            <button class="cap-remove" type="button" (click)="removeReplyAttachment(ra.id)">×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="compose-actions">
+        <label class="attach">
+          <input type="file" multiple (change)="onAttach($event)" />
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M21 15V7a5 5 0 0 0-10 0v10a3 3 0 0 0 6 0V8" stroke="#475569" />
+          </svg>
+          Attach files
+        </label>
+
+        <button class="btn send" type="button" (click)="sendReply()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M22 2l-7 20-4-9-9-4 20-7z" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Send
+        </button>
+      </div>
+
+      <p class="hint">Tip: drag & drop files or press <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Enter</kbd> to send</p>
+    </section>
+  </div>
+</div>

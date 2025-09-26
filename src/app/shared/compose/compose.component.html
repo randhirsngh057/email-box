@@ -1,0 +1,13 @@
+<div class="compose-overlay">
+  <div class="compose-modal">
+    <div class="title">New message</div>
+    <input type="text" placeholder="To" />
+    <input type="text" placeholder="Subject" />
+    <textarea placeholder="Message"></textarea>
+    <input type="file" multiple (change)="onFiles($event)" />
+    <div class="buttons">
+      <button (click)="send()">Send</button>
+      <button class="ghost" (click)="close()">Close</button>
+    </div>
+  </div>
+</div>

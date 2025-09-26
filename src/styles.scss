@@ -1,0 +1,25 @@
+/* You can add global styles to this file, and also import other style files */
+// global variables and mixins
+@import './styles/_variables';
+@import './styles/_mixins';
+
+html,
+body,
+app-root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: $font-family;
+  background: $bg;
+  color: $text;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
